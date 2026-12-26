@@ -1,0 +1,62 @@
+{
+  "name": "satorusaka.adguard-home.blocked.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "note",
+      "period",
+      "start",
+      "percent",
+      "blocked",
+      "requests",
+      "reply",
+      "bars"
+    ],
+    "properties": {
+      "note": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "period": {
+        "type": "string",
+        "maxLength": 24
+      },
+      "start": {
+        "type": "string",
+        "maxLength": 24
+      },
+      "percent": {
+        "type": "number"
+      },
+      "blocked": {
+        "type": "number"
+      },
+      "requests": {
+        "type": "number"
+      },
+      "reply": {
+        "type": "number"
+      },
+      "bars": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+          "type": "object",
+          "required": [
+            "all",
+            "blocked"
+          ],
+          "properties": {
+            "all": {
+              "type": "number"
+            },
+            "blocked": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

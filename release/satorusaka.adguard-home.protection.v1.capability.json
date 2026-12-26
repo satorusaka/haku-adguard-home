@@ -1,0 +1,80 @@
+{
+  "name": "satorusaka.adguard-home.protection.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "state",
+      "until",
+      "readAt",
+      "gone",
+      "span",
+      "percent"
+    ],
+    "properties": {
+      "state": {
+        "type": "string",
+        "maxLength": 8,
+        "enum": [
+          "on",
+          "paused",
+          "off",
+          "stopped"
+        ]
+      },
+      "until": {
+        "type": "string",
+        "maxLength": 32,
+        "nullable": true
+      },
+      "readAt": {
+        "type": "string",
+        "maxLength": 32
+      },
+      "gone": {
+        "type": "number"
+      },
+      "span": {
+        "type": "number"
+      },
+      "percent": {
+        "type": "number",
+        "nullable": true
+      }
+    }
+  },
+  "actions": {
+    "pause": {
+      "args": {
+        "type": "object",
+        "required": [
+          "minutes"
+        ],
+        "properties": {
+          "minutes": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "extend": {
+      "args": {
+        "type": "object",
+        "required": [
+          "minutes"
+        ],
+        "properties": {
+          "minutes": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "resume": {
+      "args": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      }
+    }
+  }
+}
