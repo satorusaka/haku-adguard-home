@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "id": "satorusaka.adguard-home",
+  "title": "AdGuard Home",
+  "description": "Pause ad blocking from a display, and see what your own AdGuard Home blocks.",
+  "icon": "shield",
+  "repository": "satorusaka/haku-adguard-home",
+  "version": "1.0.0",
+  "compatibility": {
+    "serverMajor": 1,
+    "haku": "0.2.0"
+  },
+  "sdk": "0.7.0",
+  "iconFile": {
+    "path": "release/icon.png",
+    "sha256": "ff6465da47833026e9b584f705af8398437cd39fc19ecac544abd027a0a2264d"
+  },
+  "widgets": [
+    {
+      "path": "release/satorusaka.adguard-home.blocked.widget.json",
+      "sha256": "0bf10bb148c4f9bcd011cf5b449acd08c82d98b5befc9b0c2fd5430c0e25491d"
+    },
+    {
+      "path": "release/satorusaka.adguard-home.protection.widget.json",
+      "sha256": "400f202391f1c85bba8a52c7fea25c47508dc3836751541808a796168069d08d"
+    },
+    {
+      "path": "release/satorusaka.adguard-home.recent.widget.json",
+      "sha256": "21fd1a5ea8784d2a925420da5220a7ebcaa8ecf45e4efbd8f7a1bade8cfea088"
+    },
+    {
+      "path": "release/satorusaka.adguard-home.top.widget.json",
+      "sha256": "ea579609f19a10b450f9d10fb37403cb6f78804fad8cc55505460a115f7bffe8"
+    }
+  ],
+  "capabilities": [
+    {
+      "path": "release/satorusaka.adguard-home.blocked.v1.capability.json",
+      "sha256": "a8904bb2e819af7e58d80ca0681cb76956876dfa2a05a5e02b26422cc89f2e71"
+    },
+    {
+      "path": "release/satorusaka.adguard-home.protection.v1.capability.json",
+      "sha256": "0d5021ace7bf2058acb80f75629d85752487df07ff70f8a029549799a2b686d2"
+    },
+    {
+      "path": "release/satorusaka.adguard-home.recent.v1.capability.json",
+      "sha256": "b535e09ad66e54b1e84b88b71d87609d90bf80b88047bf70460c1b275467b46b"
+    },
+    {
+      "path": "release/satorusaka.adguard-home.top.v1.capability.json",
+      "sha256": "3801a61974b6800ebf2e5cf08133f9e4e9bd32943fca079e1028a3bc6ef68103"
+    }
+  ],
+  "connection": {
+    "settings": [
+      {
+        "key": "address",
+        "label": "AdGuard Home address",
+        "type": "address"
+      },
+      {
+        "key": "user",
+        "label": "User name"
+      },
+      {
+        "key": "password",
+        "label": "Password",
+        "secret": true
+      }
+    ],
+    "apiKey": {
+      "setting": "password"
+    }
+  },
+  "runtime": {
+    "module": {
+      "path": "release/runtime.js",
+      "sha256": "3162ab6cb3f26baefebb7fe3b31e3e7d7727f949f216f18bd5b89a791be0f738"
+    },
+    "refreshSeconds": 15,
+    "actions": true,
+    "local": [
+      {
+        "setting": "address",
+        "protocols": [
+          "http",
+          "https"
+        ],
+        "purpose": "Reads what AdGuard Home blocks and for which devices, and pauses or resumes protection when you tap a button"
+      }
+    ],
+    "sendTo": {
+      "password": [
+        "local:address"
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "satorusaka.adguard-home.top.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "title",
+      "note",
+      "period",
+      "items"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 32
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "period": {
+        "type": "string",
+        "maxLength": 24
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "required": [
+            "name",
+            "count",
+            "share"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "count": {
+              "type": "number"
+            },
+            "share": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}
