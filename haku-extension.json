@@ -5,12 +5,12 @@
   "description": "Pause ad blocking from a display, and see what your own AdGuard Home blocks.",
   "icon": "shield",
   "repository": "satorusaka/haku-adguard-home",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibility": {
     "serverMajor": 1,
-    "haku": "0.2.0"
+    "haku": "0.3.0"
   },
-  "sdk": "0.7.0",
+  "sdk": "0.8.0",
   "iconFile": {
     "path": "release/icon.png",
     "sha256": "ff6465da47833026e9b584f705af8398437cd39fc19ecac544abd027a0a2264d"
@@ -31,6 +31,12 @@
     {
       "path": "release/satorusaka.adguard-home.top.widget.json",
       "sha256": "ea579609f19a10b450f9d10fb37403cb6f78804fad8cc55505460a115f7bffe8"
+    }
+  ],
+  "complications": [
+    {
+      "path": "release/satorusaka.adguard-home.protection-reading.complication.json",
+      "sha256": "274331f4e10a7b96eb35073012fab5106d5978a4ebff6ea41c5570a797ff6467"
     }
   ],
   "capabilities": [
