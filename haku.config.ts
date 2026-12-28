@@ -1,5 +1,6 @@
 import { defineExtension } from 'haku-sdk/extension'
 import { blocked, protection, recent, top } from './src/capabilities.ts'
+import { complications } from './src/complications.ts'
 import blockedWidget from './src/blocked.ts'
 import protectionWidget from './src/protection.ts'
 import recentWidget from './src/recent.ts'
@@ -12,9 +13,10 @@ export default defineExtension({
   icon: 'shield',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-adguard-home',
-  version: '1.0.0',
-  haku: '0.2.0',
+  version: '1.1.0',
+  haku: '0.3.0',
   widgets: [protectionWidget, blockedWidget, topWidget, recentWidget],
+  complications,
   capabilities: [protection, blocked, top, recent],
   settings: [
     { key: 'address', label: 'AdGuard Home address', type: 'address' },

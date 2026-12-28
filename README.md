@@ -11,6 +11,8 @@ A Haku extension that pauses ad blocking from a display and shows what your own 
 
 The share blocked, blocked requests, all requests and the reply time are sensors, with history.
 
+Full pages can show whether protection is on, and how long a pause lasts.
+
 ## Set it up
 
 In Studio, install the extension from `satorusaka/haku-adguard-home`, add the integration, and enter AdGuard Home's address, user name and password. If your AdGuard Home has no password, type anything in both.
@@ -45,6 +47,7 @@ Needs Node 24. `npm install` brings [haku-sdk](https://github.com/satorusaka/Hak
 | `src/module.ts` | The module Haku runs in its sandbox: AdGuard Home's API to reports |
 | `src/capabilities.ts` | What the module reports to the four widgets |
 | `src/protection.ts`, `src/blocked.ts`, `src/top.ts`, `src/recent.ts` | The widgets; `src/parts.ts` holds what they share |
+| `src/complications.ts` | The small readings for full pages |
 | `release/`, `haku-extension.json` | What Haku installs. Generated: run `npm run build` |
 
 Tested with AdGuard Home 0.107.57, 0.107.71, 0.107.80 and 1.0.3.
